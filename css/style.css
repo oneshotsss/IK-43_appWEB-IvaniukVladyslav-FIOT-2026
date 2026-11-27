@@ -415,3 +415,88 @@ dd { margin: 0 0 0.5rem 1.2rem; font-style: italic; }
   .header, .burger, .form, .footer { display: none; }
   .reveal { opacity: 1; }
 }
+
+/* =========================================================
+   ЛР №4, завдання 10: вікно авторизації
+   ========================================================= */
+.login-btn {
+  margin-left: 1.5rem;
+  padding: 0.45em 1em;
+  border: 2px solid var(--gold);
+  border-radius: 2em;
+  background: transparent;
+  color: var(--gold);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.login-btn:hover { background: var(--gold); color: var(--dark); }
+
+.auth {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  background: rgba(20, 12, 6, .65);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s, visibility .3s;
+}
+.auth.is-open { opacity: 1; visibility: visible; }
+.auth__box {
+  position: relative;
+  width: 100%;
+  max-width: 26rem;
+  padding: 2rem;
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, .35);
+  transform: translateY(1.5rem) scale(.97);
+  transition: transform .3s;
+}
+.auth.is-open .auth__box { transform: none; }
+.auth__close {
+  position: absolute;
+  top: .6rem;
+  right: .9rem;
+  border: 0;
+  background: none;
+  font-size: 1.8rem;
+  line-height: 1;
+  color: #8a7666;
+  cursor: pointer;
+}
+.auth__title { border: 0; padding: 0; margin-bottom: .2rem; font-size: 1.7rem; }
+.auth__sub { color: #8a7666; font-size: .9rem; margin-bottom: 1.2rem; }
+.auth__field { display: block; font-weight: 600; margin-bottom: .9rem; }
+.auth__field input {
+  display: block;
+  width: 100%;
+  margin-top: .3rem;
+  padding: .65rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  font: inherit;
+  font-weight: 400;
+}
+.auth__field input:focus { outline: none; border-color: var(--brown); box-shadow: 0 0 0 3px rgba(246, 198, 107, .6); }
+.auth__field input.is-invalid { border-color: #c0392b; background: #fff6f5; }
+.auth__field input.is-valid { border-color: #2e7d32; }
+.auth__pass { position: relative; display: block; }
+.auth__pass input { padding-right: 2.6rem; }
+.auth__eye { position: absolute; right: .5rem; top: 50%; transform: translateY(-35%); border: 0; background: none; cursor: pointer; font-size: 1.1rem; }
+.auth__error { display: block; min-height: 1.1rem; margin-top: .2rem; color: #c0392b; font-size: .8rem; font-weight: 400; }
+.auth__check { display: flex; align-items: center; gap: .4rem; margin-bottom: 1rem; }
+.auth__submit { width: 100%; }
+.auth__status { margin: .8rem 0 0; text-align: center; font-weight: 600; min-height: 1.4rem; }
+.auth__status--error { color: #c0392b; }
+.auth__status--ok { color: #2e7d32; }
+
+@media (max-width: 768px) {
+  .login-btn { margin-left: auto; margin-right: 1rem; }
+  .login-btn span { display: none; }
+}

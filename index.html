@@ -35,6 +35,8 @@
           <li><a href="about.html" title="Опис предметної галузі та бізнес-логіки">Про проєкт</a></li>
         </ul>
       </nav>
+
+      <button class="login-btn" id="open-auth" type="button">👤 <span id="user-box">Увійти</span></button>
     </div>
   </header>
 
@@ -230,6 +232,33 @@
     <p class="footer__copy"><small>Розробник: Іванюк Владислав, група ІК-43, ФІОТ</small></p>
   </footer>
 
+  <!-- ===== Вікно авторизації (ЛР №4, завдання 10) ===== -->
+  <div class="auth" id="auth" aria-hidden="true">
+    <form class="auth__box" id="auth-form" novalidate>
+      <button type="button" class="auth__close" aria-label="Закрити">&times;</button>
+      <h2 class="auth__title">Вхід у TableTime</h2>
+      <p class="auth__sub">Увійдіть, щоб керувати своїми бронюваннями</p>
+
+      <label class="auth__field">E-mail або телефон
+        <input type="text" name="login" placeholder="name@example.com або +380..." autocomplete="username">
+        <span class="auth__error"></span>
+      </label>
+
+      <label class="auth__field">Пароль
+        <span class="auth__pass">
+          <input type="password" name="password" placeholder="Щонайменше 8 символів" autocomplete="current-password">
+          <button type="button" class="auth__eye" aria-label="Показати пароль">👁</button>
+        </span>
+        <span class="auth__error"></span>
+      </label>
+
+      <label class="auth__check"><input type="checkbox" name="remember"> Запам'ятати мене</label>
+      <button type="submit" class="btn auth__submit">Увійти</button>
+      <p class="auth__status" role="status"></p>
+    </form>
+  </div>
+
   <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
 </body>
 </html>
