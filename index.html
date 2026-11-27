@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TableTime — WEB-застосунок для бронювання столиків у ресторанах">
+  <meta name="author" content="Іванюк Владислав, ІК-43">
+  <title>TableTime — бронювання столиків</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Шапка сайту ===== -->
+  <header class="header">
+    <a href="index.html" class="logo">
+      <img src="img/logo.svg" alt="Логотип TableTime" width="48" height="48">
+      <span>TableTime</span>
+    </a>
+    <nav>
+      <ul class="menu">
+        <li><a href="#restaurants">Ресторани</a></li>
+        <li><a href="#prices">Тарифи</a></li>
+        <li><a href="#how">Як забронювати</a></li>
+        <li><a href="#booking">Бронювання</a></li>
+        <li><a href="about.html" target="_blank" title="Опис предметної галузі та бізнес-логіки">Про проєкт</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===== Головний банер ===== -->
+    <section class="hero">
+      <h1>Забронюй столик за 1 хвилину</h1>
+      <p>Обирай ресторан, дату й час — ми збережемо для тебе місце.</p>
+      <img src="img/hero.svg" alt="Зал ресторану зі столиками" title="TableTime — бронювання столиків онлайн"
+           width="800" height="420">
+    </section>
+
+    <!-- ===== Таблиця 1: ресторани ===== -->
+    <section id="restaurants">
+      <h2>Популярні ресторани</h2>
+      <table border="1" cellpadding="8" cellspacing="0" class="table">
+        <caption>Ресторани-партнери (Київ)</caption>
+        <thead>
+          <tr>
+            <th>№</th>
+            <th>Назва</th>
+            <th>Кухня</th>
+            <th>Адреса</th>
+            <th>Вільних столиків сьогодні</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Old Oak</td>
+            <td>Українська</td>
+            <td>вул. Хрещатик, 15</td>
+            <td align="center">6</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Pasta Bella</td>
+            <td>Італійська</td>
+            <td>вул. Саксаганського, 40</td>
+            <td align="center">3</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Sushi Wave</td>
+            <td>Японська</td>
+            <td>просп. Берестейський, 37</td>
+            <td align="center">9</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="4" align="right"><b>Усього вільних столиків:</b></td>
+            <td align="center"><b>18</b></td>
+          </tr>
+        </tfoot>
+      </table>
+    </section>
+
+    <!-- ===== Таблиця 2: тарифи (rowspan/colspan) ===== -->
+    <section id="prices">
+      <h2>Тарифи для ресторанів</h2>
+      <table border="1" cellpadding="8" cellspacing="0" class="table">
+        <caption>Умови підключення</caption>
+        <tr>
+          <th rowspan="2">Тариф</th>
+          <th colspan="2">Можливості</th>
+          <th rowspan="2">Ціна, грн/міс</th>
+        </tr>
+        <tr>
+          <th>Кількість столиків</th>
+          <th>SMS-нагадування</th>
+        </tr>
+        <tr>
+          <td>Старт</td>
+          <td>до 10</td>
+          <td>—</td>
+          <td>0</td>
+        </tr>
+        <tr>
+          <td>Бізнес</td>
+          <td>до 50</td>
+          <td>так</td>
+          <td>499</td>
+        </tr>
+        <tr>
+          <td>Преміум</td>
+          <td>без обмежень</td>
+          <td>так</td>
+          <td>999</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- ===== Списки ===== -->
+    <section id="how">
+      <h2>Як забронювати столик</h2>
+      <ol type="1">
+        <li>Оберіть ресторан зі списку.</li>
+        <li>Вкажіть дату, час і кількість гостей.</li>
+        <li>Виберіть вільний столик на схемі залу.</li>
+        <li>Підтвердіть бронювання — отримайте SMS із кодом.</li>
+      </ol>
+
+      <h3>Переваги сервісу</h3>
+      <ul type="disc">
+        <li>Бронювання 24/7 без дзвінків</li>
+        <li>Безкоштовне скасування за 2 години</li>
+        <li>Нагадування про візит</li>
+        <li>Відгуки та рейтинги закладів
+          <ul type="circle">
+            <li>оцінка кухні</li>
+            <li>оцінка обслуговування</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h3>Статуси бронювання</h3>
+      <dl>
+        <dt>Очікує</dt>
+        <dd>заявку створено, ресторан ще не підтвердив</dd>
+        <dt>Підтверджено</dt>
+        <dd>столик закріплено за клієнтом</dd>
+        <dt>Скасовано</dt>
+        <dd>бронювання скасував клієнт або ресторан</dd>
+      </dl>
+    </section>
+
+    <!-- ===== Форма ===== -->
+    <section id="booking">
+      <h2>Форма бронювання</h2>
+      <form action="#" method="post" class="form">
+        <fieldset>
+          <legend>Дані бронювання</legend>
+
+          <label for="name">Ім'я:</label>
+          <input type="text" id="name" name="name" placeholder="Ваше ім'я" required>
+
+          <label for="phone">Телефон:</label>
+          <input type="tel" id="phone" name="phone" placeholder="+380..." pattern="\+380[0-9]{9}" required>
+
+          <label for="email">E-mail:</label>
+          <input type="email" id="email" name="email" placeholder="name@example.com">
+
+          <label for="restaurant">Ресторан:</label>
+          <select id="restaurant" name="restaurant">
+            <option value="oak">Old Oak</option>
+            <option value="pasta">Pasta Bella</option>
+            <option value="sushi">Sushi Wave</option>
+          </select>
+
+          <label for="date">Дата:</label>
+          <input type="date" id="date" name="date" required>
+
+          <label for="time">Час:</label>
+          <input type="time" id="time" name="time" min="10:00" max="22:00" required>
+
+          <label for="guests">Кількість гостей:</label>
+          <input type="number" id="guests" name="guests" min="1" max="12" value="2">
+
+          <p>Зона:</p>
+          <label><input type="radio" name="zone" value="hall" checked> Зал</label>
+          <label><input type="radio" name="zone" value="terrace"> Тераса</label>
+
+          <label><input type="checkbox" name="reminder" checked> Надіслати SMS-нагадування</label>
+
+          <label for="comment">Побажання:</label>
+          <textarea id="comment" name="comment" rows="3" placeholder="Наприклад: столик біля вікна"></textarea>
+
+          <button type="submit">Забронювати</button>
+          <button type="reset">Очистити</button>
+        </fieldset>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- ===== Підвал ===== -->
+  <footer class="footer">
+    <h4>TableTime &copy; 2026</h4>
+    <p>
+      <a href="about.html">Опис предметної галузі та бізнес-логіки</a> |
+      <a href="mailto:support@tabletime.ua">support@tabletime.ua</a> |
+      <a href="tel:+380441234567">+38 (044) 123-45-67</a>
+    </p>
+    <p><small>Розробник: Іванюк Владислав, група ІК-43, ФІОТ</small></p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b1d14"/>
+      <stop offset="1" stop-color="#6b3e26"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="420" fill="url(#bg)"/>
+  <!-- лампи -->
+  <g fill="#f6c66b">
+    <circle cx="160" cy="70" r="14"/><circle cx="400" cy="60" r="14"/><circle cx="640" cy="70" r="14"/>
+  </g>
+  <g stroke="#f6c66b" stroke-width="2"><line x1="160" y1="0" x2="160" y2="56"/><line x1="400" y1="0" x2="400" y2="46"/><line x1="640" y1="0" x2="640" y2="56"/></g>
+  <!-- столики -->
+  <g>
+    <ellipse cx="200" cy="300" rx="110" ry="30" fill="#e9d8c4"/>
+    <rect x="192" y="300" width="16" height="80" fill="#c9b49c"/>
+    <ellipse cx="600" cy="300" rx="110" ry="30" fill="#e9d8c4"/>
+    <rect x="592" y="300" width="16" height="80" fill="#c9b49c"/>
+  </g>
+  <!-- стільці -->
+  <g fill="#a0522d">
+    <rect x="60" y="250" width="40" height="120" rx="6"/><rect x="300" y="250" width="40" height="120" rx="6"/>
+    <rect x="460" y="250" width="40" height="120" rx="6"/><rect x="700" y="250" width="40" height="120" rx="6"/>
+  </g>
+  <!-- келихи -->
+  <g fill="none" stroke="#fff" stroke-width="3">
+    <path d="M180 250 q10 25 20 0 M190 262 v20 M182 284 h16"/>
+    <path d="M610 250 q10 25 20 0 M620 262 v20 M612 284 h16"/>
+  </g>
+  <text x="400" y="170" text-anchor="middle" font-family="Georgia, serif" font-size="56" fill="#fff">TableTime</text>
+  <text x="400" y="210" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#f6c66b">бронювання столиків онлайн</text>
+</svg>

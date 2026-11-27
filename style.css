@@ -1,0 +1,54 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #2b1d14;
+  background: #faf6f1;
+  line-height: 1.5;
+}
+
+a { color: #6b3e26; }
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 40px;
+  background: #2b1d14;
+}
+.logo { display: flex; align-items: center; gap: 10px; color: #f6c66b; font-size: 24px; font-weight: bold; text-decoration: none; }
+.menu { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; }
+.menu a { color: #fff; text-decoration: none; }
+.menu a:hover { color: #f6c66b; }
+
+main { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+section { margin: 40px 0; }
+
+.hero { text-align: center; }
+.hero h1 { font-size: 40px; margin-bottom: 8px; }
+.hero img { max-width: 100%; height: auto; border-radius: 12px; }
+
+h2 { border-left: 6px solid #f6c66b; padding-left: 12px; }
+
+.table { width: 100%; border-collapse: collapse; background: #fff; }
+.table caption { font-weight: bold; padding: 8px; }
+.table th { background: #6b3e26; color: #fff; }
+.table tbody tr:nth-child(even) { background: #f3ebe2; }
+
+dt { font-weight: bold; }
+
+.form fieldset { border: 2px solid #6b3e26; border-radius: 10px; padding: 20px; background: #fff; }
+.form label { display: block; margin: 10px 0 4px; }
+.form input[type="radio"], .form input[type="checkbox"] { margin-right: 6px; }
+.form input:not([type="radio"]):not([type="checkbox"]), .form select, .form textarea {
+  width: 100%; padding: 8px; border: 1px solid #c9b49c; border-radius: 6px; font: inherit;
+}
+.form button { margin-top: 16px; padding: 10px 24px; border: 0; border-radius: 6px; background: #6b3e26; color: #fff; cursor: pointer; font: inherit; }
+.form button[type="reset"] { background: #c9b49c; color: #2b1d14; }
+
+.footer { text-align: center; padding: 24px; background: #2b1d14; color: #fff; }
+.footer a { color: #f6c66b; }
+
+/* сторінка "Про проєкт" */
+.doc { max-width: 900px; margin: 0 auto; padding: 20px; background: #fff; }
