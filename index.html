@@ -6,6 +6,8 @@
   <meta name="description" content="TableTime — WEB-застосунок для бронювання столиків у ресторанах">
   <meta name="author" content="Іванюк Владислав, ІК-43">
   <title>TableTime — бронювання столиків</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -31,10 +33,21 @@
 
     <!-- ===== Головний банер ===== -->
     <section class="hero">
-      <h1>Забронюй столик за 1 хвилину</h1>
+      <h1 id="main-title">Забронюй столик за 1 хвилину</h1>
       <p>Обирай ресторан, дату й час — ми збережемо для тебе місце.</p>
       <img src="img/hero.svg" alt="Зал ресторану зі столиками" title="TableTime — бронювання столиків онлайн"
            width="800" height="420">
+    </section>
+
+    <!-- ===== Про сервіс (плаваючий елемент float) ===== -->
+    <section id="about" class="clearfix">
+      <h2>Про сервіс</h2>
+      <p>TableTime допомагає знайти вільний столик у ресторанах Києва без дзвінків.</p>
+      <img src="img/logo.svg" alt="Логотип" class="float-img">
+      <p>Ми співпрацюємо з ресторанами різних кухонь: української, італійської, японської. Кожен заклад
+         щодня оновлює кількість вільних столиків, тож ви бачите актуальну інформацію. Обирайте ресторан,
+         зону (зал чи тераса), час — і бронюйте в кілька кліків. Нагадування прийде у SMS за 2 години до візиту,
+         а скасувати бронювання можна безкоштовно.</p>
     </section>
 
     <!-- ===== Таблиця 1: ресторани ===== -->
