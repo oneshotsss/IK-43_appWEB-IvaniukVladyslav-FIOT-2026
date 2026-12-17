@@ -567,3 +567,185 @@ dd { margin: 0 0 0.5rem 1.2rem; font-style: italic; }
 .modal__menu { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin-bottom: 1.4rem; }
 .modal__menu li { padding: .3rem .8rem; border-radius: 2rem; background: var(--beige); font-size: .9rem; }
 .modal__btn { display: block; text-align: center; }
+
+/* ======================================================
+   ЛР №7: меню для передзамовлення, кошик, пагінація
+   ====================================================== */
+.cart-btn {
+  position: relative;
+  margin-left: 1.5rem;
+  padding: 0.45em .9em;
+  border: 2px solid var(--gold);
+  border-radius: 2em;
+  background: transparent;
+  color: var(--gold);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.cart-btn:hover { background: var(--gold); color: var(--dark); }
+.cart-btn__count {
+  display: inline-block;
+  min-width: 1.5em;
+  padding: 0 .35em;
+  border-radius: 1em;
+  background: var(--gold);
+  color: var(--dark);
+  font-size: .8rem;
+  text-align: center;
+}
+.cart-btn + .login-btn { margin-left: .6rem; }
+
+/* список страв: Grid, 3 колонки */
+.dishes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+  margin: 2rem 0 1.5rem;
+  list-style: none;
+}
+.dish {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas:
+    "emoji info  info"
+    "price price btn";
+  align-items: center;
+  gap: .8rem 1rem;
+  padding: 1.1rem 1.2rem;
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+.dish__emoji {
+  grid-area: emoji;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 50%;
+  background: var(--beige);
+  font-size: 1.9rem;
+}
+.dish__info { grid-area: info; }
+.dish__title { margin: 0; font-family: inherit; font-size: 1rem; }
+.dish__rest { color: #8a7666; font-size: .85rem; }
+.dish__price { grid-area: price; font-weight: 800; color: var(--brown); font-size: 1.1rem; }
+.dish__btn {
+  grid-area: btn;
+  padding: .45em 1em;
+  border: 0;
+  border-radius: 2em;
+  background: var(--brown);
+  color: #fff;
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s, transform .1s;
+}
+.dish__btn:hover { background: #8a4f30; }
+.dish__btn:active { transform: scale(.95); }
+.dish__btn.is-added { background: #2e7d32; }
+
+/* пагінація */
+.pagination { display: flex; justify-content: center; flex-wrap: wrap; gap: .4rem; }
+.page-btn {
+  min-width: 2.4rem;
+  height: 2.4rem;
+  padding: 0 .6rem;
+  border: 2px solid var(--line);
+  border-radius: .5rem;
+  background: #fff;
+  color: var(--dark);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s, border-color .2s, color .2s;
+}
+.page-btn:hover:not(:disabled) { border-color: var(--brown); }
+.page-btn.is-active { background: var(--brown); border-color: var(--brown); color: #fff; }
+.page-btn:disabled { opacity: .4; cursor: default; }
+.pagination--small { margin-top: .8rem; }
+.pagination--small .page-btn { min-width: 2rem; height: 2rem; font-size: .85rem; }
+
+/* кошик: бокова панель */
+.cart {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  justify-content: flex-end;
+  background: rgba(20, 12, 6, .55);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s, visibility .3s;
+}
+.cart.is-open { opacity: 1; visibility: visible; }
+.cart__panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 27rem;
+  height: 100%;
+  padding: 1.4rem 1.4rem 1.6rem;
+  background: var(--cream);
+  box-shadow: -1rem 0 2rem rgba(0, 0, 0, .25);
+  transform: translateX(100%);
+  transition: transform .3s;
+  overflow-y: auto;
+}
+.cart.is-open .cart__panel { transform: none; }
+.cart__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.cart__title { border: 0; padding: 0; margin: 0; font-size: 1.7rem; }
+.cart__close { border: 0; background: none; font-size: 2rem; line-height: 1; color: #8a7666; cursor: pointer; }
+.cart__empty { padding: 2rem 0; text-align: center; color: #8a7666; }
+.cart__list { list-style: none; display: flex; flex-direction: column; gap: .6rem; }
+.cart-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: .6rem;
+  padding: .7rem .8rem;
+  border-radius: .6rem;
+  background: #fff;
+  box-shadow: 0 .2rem .5rem rgba(43, 29, 20, .08);
+}
+.cart-item__emoji { font-size: 1.6rem; }
+.cart-item__title { font-weight: 700; font-size: .95rem; }
+.cart-item__price { font-size: .8rem; color: #8a7666; }
+.cart-item__qty { display: flex; align-items: center; gap: .3rem; }
+.cart-item__qty button {
+  width: 1.8rem;
+  height: 1.8rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cart-item__qty button:hover { border-color: var(--brown); }
+.cart-item__qty span { min-width: 1.2rem; text-align: center; font-weight: 700; }
+.cart-item__remove { border: 0; background: none; font-size: 1.1rem; cursor: pointer; opacity: .7; }
+.cart-item__remove:hover { opacity: 1; }
+.cart__footer { margin-top: auto; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+.cart__total { font-size: 1.2rem; margin-bottom: .8rem; }
+.cart__actions { display: flex; gap: .6rem; }
+.cart__actions .btn { flex: 1; text-align: center; cursor: pointer; font: inherit; font-weight: 700; }
+.cart__status { margin-top: .8rem; min-height: 1.4rem; font-weight: 600; }
+.cart__status--ok { color: #2e7d32; }
+.cart__status--error { color: #c0392b; }
+
+@media (max-width: 1024px) {
+  .dishes { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .cart-btn { margin-left: auto; }
+  .cart-btn + .login-btn { margin-left: .5rem; }
+}
+@media (max-width: 560px) {
+  .dishes { grid-template-columns: 1fr; }
+}

@@ -29,6 +29,7 @@
       <nav class="nav" id="nav">
         <ul class="menu">
           <li><a href="#restaurants">Ресторани</a></li>
+          <li><a href="#menu">Меню</a></li>
           <li><a href="#prices">Тарифи</a></li>
           <li><a href="#how">Як забронювати</a></li>
           <li><a href="#booking">Бронювання</a></li>
@@ -36,6 +37,7 @@
         </ul>
       </nav>
 
+      <button class="cart-btn" id="open-cart" type="button" aria-label="Кошик">🛒 <span class="cart-btn__count" id="cart-count">0</span></button>
       <button class="login-btn" id="open-auth" type="button">👤 <span id="user-box">Увійти</span></button>
     </div>
   </header>
@@ -123,6 +125,17 @@
     </section>
 
     <!-- ===== 4. Тарифи (картки) ===== -->
+    <!-- ===== ЛР №7: меню страв для передзамовлення + пагінація ===== -->
+    <section id="menu" class="section">
+      <div class="container">
+        <h2>Меню для передзамовлення</h2>
+        <p>Оберіть страви заздалегідь — їх приготують до вашого приходу. Кошик зберігається у браузері.</p>
+
+        <ul class="dishes" id="dishes"></ul>
+        <nav class="pagination" id="dishes-pagination" aria-label="Сторінки меню"></nav>
+      </div>
+    </section>
+
     <section id="prices" class="section section--alt">
       <div class="container">
         <h2>Тарифи для ресторанів</h2>
@@ -233,6 +246,27 @@
     <p class="footer__copy"><small>Розробник: Іванюк Владислав, група ІК-43, ФІОТ</small></p>
   </footer>
 
+  <!-- ===== ЛР №7: кошик (бокова панель) ===== -->
+  <div class="cart" id="cart" aria-hidden="true">
+    <aside class="cart__panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+      <div class="cart__head">
+        <h2 class="cart__title" id="cart-title">Кошик</h2>
+        <button type="button" class="cart__close" data-cart-close aria-label="Закрити">&times;</button>
+      </div>
+      <p class="cart__empty" id="cart-empty">Кошик порожній. Додайте страви з меню.</p>
+      <ul class="cart__list" id="cart-list"></ul>
+      <nav class="pagination pagination--small" id="cart-pagination" aria-label="Сторінки кошика"></nav>
+      <div class="cart__footer">
+        <p class="cart__total">Разом: <b id="cart-total">0 грн</b></p>
+        <div class="cart__actions">
+          <button type="button" class="btn btn--ghost" id="cart-clear">Очистити</button>
+          <button type="button" class="btn" id="cart-order">Оформити</button>
+        </div>
+        <p class="cart__status" id="cart-status" role="status"></p>
+      </div>
+    </aside>
+  </div>
+
   <!-- ===== Вікно авторизації (ЛР №4, завдання 10) ===== -->
   <div class="auth" id="auth" aria-hidden="true">
     <form class="auth__box" id="auth-form" novalidate>
@@ -279,5 +313,6 @@
   <script src="js/main.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/restaurants.js"></script>
+  <script src="js/cart.js"></script>
 </body>
 </html>
