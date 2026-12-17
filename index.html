@@ -62,8 +62,9 @@
         <h2>Популярні ресторани</h2>
         <p>Ресторани-партнери у Києві з вільними столиками на сьогодні.</p>
 
+        <p class="cards__hint">Натисніть на картку ресторану, щоб переглянути детальний опис.</p>
         <div class="cards">
-          <article class="card reveal">
+          <article class="card reveal" data-id="old-oak" tabindex="0">
             <div class="card__img card__img--ua">🥟</div>
             <div class="card__body">
               <h3>Old Oak</h3>
@@ -72,7 +73,7 @@
               <span class="badge">6 вільних столиків</span>
             </div>
           </article>
-          <article class="card reveal">
+          <article class="card reveal" data-id="pasta-bella" tabindex="0">
             <div class="card__img card__img--it">🍝</div>
             <div class="card__body">
               <h3>Pasta Bella</h3>
@@ -81,7 +82,7 @@
               <span class="badge">3 вільних столики</span>
             </div>
           </article>
-          <article class="card reveal">
+          <article class="card reveal" data-id="sushi-wave" tabindex="0">
             <div class="card__img card__img--jp">🍣</div>
             <div class="card__body">
               <h3>Sushi Wave</h3>
@@ -90,7 +91,7 @@
               <span class="badge">9 вільних столиків</span>
             </div>
           </article>
-          <article class="card reveal">
+          <article class="card reveal" data-id="mtsvane" tabindex="0">
             <div class="card__img card__img--ge">🫓</div>
             <div class="card__body">
               <h3>Mtsvane</h3>
@@ -258,7 +259,25 @@
     </form>
   </div>
 
+  <!-- ===== ЛР №6: модальне вікно з описом ресторану (делегування подій) ===== -->
+  <div class="modal" id="rest-modal" aria-hidden="true">
+    <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="rest-title">
+      <button type="button" class="modal__close" data-close aria-label="Закрити">&times;</button>
+      <div class="modal__img" id="rest-img"></div>
+      <div class="modal__body">
+        <h2 class="modal__title" id="rest-title"></h2>
+        <p class="modal__meta" id="rest-meta"></p>
+        <p id="rest-desc"></p>
+        <ul class="modal__info" id="rest-info"></ul>
+        <h3>Популярні страви</h3>
+        <ul class="modal__menu" id="rest-menu"></ul>
+        <a href="#booking" class="btn modal__btn" data-close>Забронювати столик</a>
+      </div>
+    </div>
+  </div>
+
   <script src="js/main.js"></script>
   <script src="js/auth.js"></script>
+  <script src="js/restaurants.js"></script>
 </body>
 </html>

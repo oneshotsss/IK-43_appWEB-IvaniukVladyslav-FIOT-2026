@@ -500,3 +500,70 @@ dd { margin: 0 0 0.5rem 1.2rem; font-style: italic; }
   .login-btn { margin-left: auto; margin-right: 1rem; }
   .login-btn span { display: none; }
 }
+
+/* ======================================================
+   ЛР №6: модальне вікно ресторану (делегування подій)
+   ====================================================== */
+.cards__hint { margin-top: .5rem; color: #8a7666; font-size: .9rem; }
+.card { cursor: pointer; }
+.card:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.no-scroll { overflow: hidden; }
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  background: rgba(20, 12, 6, .65);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s, visibility .3s;
+}
+.modal.is-open { opacity: 1; visibility: visible; }
+.modal__box {
+  position: relative;
+  width: 100%;
+  max-width: 32rem;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, .35);
+  transform: translateY(1.5rem) scale(.97);
+  transition: transform .3s;
+}
+.modal.is-open .modal__box { transform: none; }
+.modal__close {
+  position: absolute;
+  top: .5rem;
+  right: .8rem;
+  z-index: 1;
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .85);
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--dark);
+  cursor: pointer;
+}
+.modal__img {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 9rem;
+  font-size: 5rem;
+}
+.modal__body { padding: 1.5rem 1.8rem 1.8rem; }
+.modal__title { border: 0; padding: 0; margin: 0 0 .2rem; font-size: 1.8rem; }
+.modal__meta { color: #8a7666; font-size: .9rem; margin-bottom: .8rem; }
+.modal__info { list-style: none; margin: 1rem 0; padding: .8rem 1rem; border-radius: .5rem; background: var(--cream); }
+.modal__info li { padding: .2rem 0; }
+.modal__body h3 { margin: 1rem 0 .4rem; }
+.modal__menu { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin-bottom: 1.4rem; }
+.modal__menu li { padding: .3rem .8rem; border-radius: 2rem; background: var(--beige); font-size: .9rem; }
+.modal__btn { display: block; text-align: center; }
